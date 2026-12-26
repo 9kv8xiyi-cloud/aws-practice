@@ -1,0 +1,8 @@
+# state と実値の変数ファイルはコミットしない
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+*.tfplan
+crash.log

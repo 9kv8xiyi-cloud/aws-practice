@@ -1,0 +1,42 @@
+# terraform.tfvars にコピーして使う（terraform.tfvars はコミットしない）。
+
+# --- 全体（パラメータシート冒頭） ---
+project = "ec"
+env     = "prod"
+region  = "ap-northeast-1"
+azs     = ["ap-northeast-1a", "ap-northeast-1c"]
+
+# --- §1 VPC ---
+vpc_cidr = "10.20.0.0/16"
+
+# --- §2 サブネット ---
+subnets = {
+  "public-a"      = { az = "ap-northeast-1a", cidr = "10.20.0.0/24", type = "public" }
+  "public-c"      = { az = "ap-northeast-1c", cidr = "10.20.1.0/24", type = "public" }
+  "app-private-a" = { az = "ap-northeast-1a", cidr = "10.20.10.0/24", type = "app" }
+  "app-private-c" = { az = "ap-northeast-1c", cidr = "10.20.11.0/24", type = "app" }
+  "db-private-a"  = { az = "ap-northeast-1a", cidr = "10.20.20.0/24", type = "db" }
+  "db-private-c"  = { az = "ap-northeast-1c", cidr = "10.20.21.0/24", type = "db" }
+}
+
+# --- §5 セキュリティグループ ---
+app_port               = 8080            # 【要確認】パラメータシートの例示値
+db_port                = 3306
+app_https_egress_cidrs = ["0.0.0.0/0"]   # 暫定。接続先確定後に限定する
+
+# --- §10 S3 ---
+s3_image_bucket = "change-me-ec-prod-images" # 仮の名称。実際のバケット名に置き換える
+
+# --- 以下は今回の対象外（network / security 以外）。変数を実装する際に有効化する ---
+# admin_allowed_cidrs    = ["203.0.113.0/28"] # §6
+# ecs_task_cpu           = 2048               # §7
+# ecs_task_memory        = 6144               # §7
+# ecs_min_tasks          = 2                  # §7
+# ecs_max_tasks          = 14                 # §7
+# ecs_cpu_target         = 60                 # §8
+# rds_instance_class     = "db.m7g.xlarge"    # §9
+# rds_multi_az           = true               # §9
+# lambda_max_concurrency = 10                 # §11
+# sqs_max_receive_count  = 5                  # §11
+# log_retention_audit_days = 365              # §12
+# monthly_budget_usd     = 2000               # §15
